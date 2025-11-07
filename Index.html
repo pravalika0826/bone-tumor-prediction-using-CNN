@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bone Tumor Classification</title>
+    <style>
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-400: rgba(45, 166, 178, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-red-400: rgba(255, 84, 89, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-orange-400: rgba(230, 129, 97, 1);
+            --color-green-500: rgba(34, 197, 94, 1);
+            --color-brown-600-rgb: 94, 82, 64;
+            --color-teal-500-rgb: 33, 128, 141;
+            --color-slate-900-rgb: 19, 52, 59;
+            --color-red-500-rgb: 192, 21, 47;
+            --color-green-500-rgb: 34, 197, 94;
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: var(--color-teal-500);
+            --color-primary-hover: var(--color-teal-600);
+            --color-primary-active: var(--color-teal-700);
+            --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-btn-primary-text: var(--color-cream-50);
+            --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-error: var(--color-red-500);
+            --color-success: var(--color-green-500);
+            --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+            --focus-ring: 0 0 0 3px var(--color-focus-ring);
+            --focus-outline: 2px solid var(--color-primary);
+            --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-size-sm: 12px;
+            --font-size-base: 14px;
+            --font-size-md: 14px;
+            --font-size-lg: 16px;
+            --font-size-xl: 18px;
+            --font-size-2xl: 20px;
+            --font-size-3xl: 24px;
+            --font-size-4xl: 30px;
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 550;
+            --font-weight-bold: 600;
+            --line-height-tight: 1.2;
+            --line-height-normal: 1.5;
+            --space-8: 8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --space-48: 48px;
+            --radius-base: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+            --duration-normal: 250ms;
+            --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-gray-400-rgb: 119, 124, 124;
+                --color-teal-300-rgb: 50, 184, 198;
+                --color-gray-300-rgb: 167, 169, 169;
+                --color-gray-200-rgb: 245, 245, 245;
+                --color-background: var(--color-charcoal-700);
+                --color-surface: var(--color-charcoal-800);
+                --color-text: var(--color-gray-200);
+                --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+                --color-primary: var(--color-teal-300);
+                --color-primary-hover: var(--color-teal-400);
+                --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+                --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+                --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+                --color-error: var(--color-red-400);
+                --color-success: var(--color-green-500);
+                --color-btn-primary-text: var(--color-slate-900);
+                --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+            }
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: var(--font-family-base);
+            background: var(--color-background);
+            color: var(--color-text);
+            line-height: var(--line-height-normal);
+            padding: var(--space-24);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: var(--space-48);
+        }
+        h1 {
+            font-size: var(--font-size-4xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-12);
+            color: var(--color-text);
+        }
+        .subtitle {
+            font-size: var(--font-size-lg);
+            color: var(--color-text-secondary);
+        }
+        .card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-xl);
+            padding: var(--space-48);
+            box-shadow: var(--shadow-lg);
+            margin-bottom: var(--space-24);
+        }
+        .upload-area {
+            border: 2px dashed var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-48);
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--duration-normal) var(--ease-standard);
+            background: var(--color-secondary);
+        }
+        .upload-area:hover {
+            border-color: var(--color-primary);
+            background: var(--color-secondary-hover);
+        }
+        .upload-area.dragover {
+            border-color: var(--color-primary);
+            background: rgba(var(--color-teal-500-rgb), 0.1);
+        }
+        .upload-icon {
+            font-size: 48px;
+            margin-bottom: var(--space-16);
+        }
+        .upload-text {
+            font-size: var(--font-size-lg);
+            color: var(--color-text);
+            font-weight: var(--font-weight-medium);
+            margin-bottom: var(--space-8);
+        }
+        .upload-hint {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+        #fileInput {
+            display: none;
+        }
+        .preview-container {
+            margin-top: var(--space-32);
+            display: none;
+        }
+        .preview-container.active {
+            display: block;
+        }
+        .image-preview {
+            width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-24);
+            border: 1px solid var(--color-card-border);
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-16) var(--space-32);
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
+            border: none;
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            transition: all var(--duration-normal) var(--ease-standard);
+            width: 100%;
+        }
+        .btn--primary {
+            background: var(--color-primary);
+            color: var(--color-btn-primary-text);
+        }
+        .btn--primary:hover {
+            background: var(--color-primary-hover);
+        }
+        .btn--primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .btn:focus-visible {
+            outline: none;
+            box-shadow: var(--focus-ring);
+        }
+        .btn-group {
+            display: flex;
+            gap: var(--space-12);
+        }
+        .btn--secondary {
+            background: var(--color-secondary);
+            color: var(--color-text);
+        }
+        .btn--secondary:hover {
+            background: var(--color-secondary-hover);
+        }
+        .result-container {
+            margin-top: var(--space-32);
+            padding: var(--space-32);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            display: none;
+        }
+        .result-container.active {
+            display: block;
+        }
+        .result-container.positive {
+            background: rgba(var(--color-red-500-rgb), 0.1);
+            border: 2px solid var(--color-error);
+        }
+        .result-container.negative {
+            background: rgba(var(--color-green-500-rgb), 0.1);
+            border: 2px solid var(--color-success);
+        }
+        .result-icon {
+            font-size: 64px;
+            margin-bottom: var(--space-16);
+        }
+        .result-title {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-12);
+        }
+        .result-container.positive .result-title {
+            color: var(--color-error);
+        }
+        .result-container.negative .result-title {
+            color: var(--color-success);
+        }
+        .result-description {
+            font-size: var(--font-size-base);
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-24);
+        }
+        .confidence-bar {
+            background: var(--color-secondary);
+            height: 12px;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: var(--space-12);
+        }
+        .confidence-fill {
+            height: 100%;
+            transition: width 0.5s var(--ease-standard);
+        }
+        .result-container.positive .confidence-fill {
+            background: var(--color-error);
+        }
+        .result-container.negative .confidence-fill {
+            background: var(--color-success);
+        }
+        .confidence-text {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            font-weight: var(--font-weight-medium);
+        }
+        .loading {
+            display: none;
+            text-align: center;
+            padding: var(--space-32);
+        }
+        .loading.active {
+            display: block;
+        }
+        .spinner {
+            border: 4px solid var(--color-secondary);
+            border-top: 4px solid var(--color-primary);
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto var(--space-16);
+        }
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        .loading-text {
+            font-size: var(--font-size-base);
+            color: var(--color-text-secondary);
+        }
+        .info-box {
+            background: rgba(var(--color-teal-500-rgb), 0.1);
+            border: 1px solid rgba(var(--color-teal-500-rgb), 0.3);
+            border-radius: var(--radius-base);
+            padding: var(--space-16);
+            margin-top: var(--space-24);
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+        .info-box strong {
+            color: var(--color-text);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🦴 Bone Tumor Classification</h1>
+            <p class="subtitle">Upload an X-ray image for AI-powered cancer detection</p>
+        </div>
+
+        <div class="card">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📁</div>
+                <div class="upload-text">Click to upload or drag and drop</div>
+                <div class="upload-hint">Support for JPG, PNG, JPEG files (Max 5MB)</div>
+                <input type="file" id="fileInput" accept="image/jpeg,image/jpg,image/png" />
+            </div>
+
+            <div class="preview-container" id="previewContainer">
+                <img id="imagePreview" class="image-preview" alt="X-ray preview" />
+                <div class="btn-group">
+                    <button class="btn btn--primary" id="classifyBtn">Classify Image</button>
+                    <button class="btn btn--secondary" id="resetBtn">Upload New Image</button>
+                </div>
+            </div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <div class="loading-text">Analyzing X-ray image...</div>
+            </div>
+
+            <div class="result-container" id="resultContainer">
+                <div class="result-icon" id="resultIcon"></div>
+                <div class="result-title" id="resultTitle"></div>
+                <div class="result-description" id="resultDescription"></div>
+                <div class="confidence-bar">
+                    <div class="confidence-fill" id="confidenceFill"></div>
+                </div>
+                <div class="confidence-text" id="confidenceText"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let uploadedFile = null;
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const previewContainer = document.getElementById('previewContainer');
+        const imagePreview = document.getElementById('imagePreview');
+        const classifyBtn = document.getElementById('classifyBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const loading = document.getElementById('loading');
+        const resultContainer = document.getElementById('resultContainer');
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) {
+                handleFile(file);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                handleFile(file);
+            }
+        });
+
+        function handleFile(file) {
+            if (file.size > 5 * 1024 * 1024) {
+                alert('File size exceeds 5MB limit');
+                return;
+            }
+
+            uploadedFile = file;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                imagePreview.src = e.target.result;
+                previewContainer.classList.add('active');
+                resultContainer.classList.remove('active');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        classifyBtn.addEventListener('click', async () => {
+            if (!uploadedFile) return;
+
+            loading.classList.add('active');
+            resultContainer.classList.remove('active');
+            classifyBtn.disabled = true;
+
+            await callBackendForClassification();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            fileInput.value = '';
+            uploadedFile = null;
+            previewContainer.classList.remove('active');
+            resultContainer.classList.remove('active');
+            imagePreview.src = '';
+        });
+
+        async function callBackendForClassification() {
+            try {
+                const formData = new FormData();
+                formData.append('image', uploadedFile);
+
+                const response = await fetch('http://127.0.0.1:5000/predict', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error('Prediction failed.');
+                }
+
+                const result = await response.json();
+                displayResult(result.prediction, result.confidence);
+            } catch (error) {
+                alert(error.message);
+            } finally {
+                loading.classList.remove('active');
+                classifyBtn.disabled = false;
+            }
+        }
+
+        function displayResult(prediction, confidence) {
+            const isCancerous =
+                prediction === 'Cancerous' || prediction === 'Yes' || prediction === 1;
+
+            resultContainer.className =
+                'result-container active ' + (isCancerous ? 'positive' : 'negative');
+
+            document.getElementById('resultIcon').textContent = isCancerous ? '⚠️' : '✅';
+            document.getElementById('resultTitle').textContent = isCancerous
+                ? 'Cancerous Detected'
+                : 'Non-Cancerous';
+            document.getElementById('resultDescription').textContent = isCancerous
+                ? 'The AI model has detected potential bone cancer in the X-ray image. Please consult with a medical professional for further evaluation.'
+                : 'The AI model indicates no signs of bone cancer in the X-ray image. Continue regular health monitoring as recommended.';
+
+            const confidencePercent = Math.round(confidence * 100);
+            document.getElementById('confidenceFill').style.width = confidencePercent + '%';
+            document.getElementById('confidenceText').textContent = `Confidence: ${confidencePercent}%`;
+        }
+    </script>
+</body>
+</html>
